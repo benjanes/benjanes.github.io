@@ -10,6 +10,11 @@ import '@fortawesome/fontawesome-free/css/brands.min.css';
 import { store } from './store';
 import App from './components/App';
 
+// Old paths, now elsewhere.
+const MOVED = { '/projects': '/work' };
+const moved = MOVED[window.location.pathname.replace(/\/$/, '')];
+if (moved) window.history.replaceState(null, '', moved);
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={ store }>

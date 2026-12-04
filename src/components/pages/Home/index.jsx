@@ -21,7 +21,7 @@ export default class Home extends Component {
           .to(this.$card3, { duration: 0.25, rotationY: 0, ease: 'power2.out' })
           .to(this.$card2, { duration: 0.25, rotationX: 0, ease: 'power2.out' })
           .to(this.$card1, { duration: 0.25, rotationY: 0, ease: 'power2.out' });
-      } else if (lastPath === '/projects') {
+      } else if (lastPath === '/work') {
         tl
           .to(this.$card1, { duration: 0.25, rotationY: 0, ease: 'power2.out' }, '+=1')
           .to(this.$card4, { duration: 0.25, rotationX: 0, ease: 'power2.out' })
@@ -82,7 +82,7 @@ export default class Home extends Component {
           .set(this.$card3, { opacity: 0 })
           .to(this.$card4, { duration: 0.25, rotationX: -91, ease: 'power2.inOut' })
           .set(this.$card4, { opacity: 0 });
-      } else if (nextPath === '/projects') {
+      } else if (nextPath === '/work') {
         tl
           .to(this.$card2, { duration: 0.25, rotationX: 91, ease: 'power2.inOut' })
           .set(this.$card2, { opacity: 0 })
@@ -144,8 +144,8 @@ export default class Home extends Component {
           ref={ card => { this.$card2 = card; } }
           className='menu-item'
         >
-          <MenuItem to='/projects' bgColor=''>
-            <h1>projects</h1>
+          <MenuItem to='/work' bgColor=''>
+            <h1>work</h1>
           </MenuItem>
         </div>
         <div

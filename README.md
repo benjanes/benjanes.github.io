@@ -14,7 +14,7 @@ npm run preview   # serves dist/ locally
 
 ## Content
 
-Posts live in `_posts` and projects in `_projects`, as markdown with front
+Posts live in `_posts` and work entries in `_work`, as markdown with front
 matter. `npm run content` (run automatically before `dev` and `build`) turns
 them into JSON under `src/content`, which is generated and not committed. Each
 post becomes its own small chunk, loaded when the post is opened.
@@ -24,7 +24,8 @@ post URLs still work.
 
 Cards on the "other" page live in `_other`, in file order. A card with only
 `title`, `desc` and links (`mainLink`, `ghLink`, `cpLink`) behaves like a
-project card. A card with `view: <name>` opens `/other/<name>`, which renders
+work card. Any of these cards can also show a picture, `img`, such as
+`/img/work/tetris.jpg` from `public/img/work`. A card with `view: <name>` opens `/other/<name>`, which renders
 the default export of `src/other/<name>/index.jsx`, loaded only when opened.
 The content build fails if a card names a view that doesn't exist.
 A view that is a whole page, with its own transitions, is

@@ -78,9 +78,9 @@ h1, h2, h3, h4, h5 {
     transition: background-color 1s;
   }
 
-  &.projects {
+  &.work {
     &:before {
-      background-color: $projectsColor;
+      background-color: $workColor;
     }
   }
 

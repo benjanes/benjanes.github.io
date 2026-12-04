@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { Component } from 'react';
 import ProjectLinks from '../ProjectLinks';
 import { PhotoInfo } from '../PhotoCard';
+import { Desc } from '../ContentCard';
 import { styles } from './styles.module.scss';
 
 export default class InfoOverlay extends Component {
@@ -25,7 +26,8 @@ export default class InfoOverlay extends Component {
 	render() {
 		const detail = this.props.detail;
 		// A photo card's detail (see PhotoCard) has an img and no title.
-		if (detail.img) return (
+		// Photos (Strava, Instagram) have no title; work cards with a picture do.
+		if (detail.img && !detail.title) return (
 			<div ref={ el => { this.$root = el; } } className={ `${styles} photo-overlay` }>
 				<div className='close-btn'>
 					<button onClick={ this.handleClick }>
@@ -44,7 +46,7 @@ export default class InfoOverlay extends Component {
 					</button>
 				</div>
 				<h2>{ detail.title }</h2>
-				<p>{ detail.desc }</p>
+				<Desc content={ detail } />
 				<ProjectLinks content={ detail } />
 			</div>
 		)

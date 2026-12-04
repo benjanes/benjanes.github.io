@@ -1,7 +1,7 @@
-// Turns the markdown in _posts, _projects and _other into JSON the app
+// Turns the markdown in _posts, _work and _other into JSON the app
 // imports. Replaces the old marky-mark based assembleContent.js; the output
 // shape is the same: one { content, meta } file per post, plus posts.json
-// (newest first), and projects.json and other.json (meta only, in file order).
+// (newest first), and work.json and other.json (meta only, in file order).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,12 +11,12 @@ import { gfmHeadingId } from 'marked-gfm-heading-id';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const postsSrc = path.join(root, '_posts');
-const projectsSrc = path.join(root, '_projects');
+const workSrc = path.join(root, '_work');
 const otherSrc = path.join(root, '_other');
 const otherViews = path.join(root, 'src/other');
 const outDir = path.join(root, 'src/content');
 const postsOut = path.join(outDir, 'posts');
-const projectsOut = path.join(outDir, 'projects');
+const workOut = path.join(outDir, 'work');
 const otherOut = path.join(outDir, 'other');
 
 // Posts link to their own sections by heading id (#html-and-css-set-up).
@@ -33,7 +33,7 @@ function parse(file) {
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(postsOut, { recursive: true });
-fs.mkdirSync(projectsOut, { recursive: true });
+fs.mkdirSync(workOut, { recursive: true });
 fs.mkdirSync(otherOut, { recursive: true });
 
 const posts = markdownFiles(postsSrc).map(file => {
@@ -47,8 +47,15 @@ const posts = markdownFiles(postsSrc).map(file => {
 });
 fs.writeFileSync(path.join(postsOut, 'posts.json'), JSON.stringify(posts.reverse()));
 
-const projects = markdownFiles(projectsSrc).map(file => parse(path.join(projectsSrc, file)).meta);
-fs.writeFileSync(path.join(projectsOut, 'projects.json'), JSON.stringify(projects));
+// Work and other cards may use inline markdown, links included, in their
+// desc; descHtml is it rendered, with links opening in a new tab.
+const withDescHtml = meta => (meta.desc ? {
+  ...meta,
+  descHtml: marked.parseInline(meta.desc).replace(/<a /g, '<a target="_blank" rel="noreferrer" '),
+} : meta);
+
+const work = markdownFiles(workSrc).map(file => withDescHtml(parse(path.join(workSrc, file)).meta));
+fs.writeFileSync(path.join(workOut, 'work.json'), JSON.stringify(work));
 
 // An other card with `view: <name>` opens /other/<name>: the whole page in
 // src/other/<name>/page.jsx, or the view in src/other/<name>/index.jsx.
@@ -58,8 +65,8 @@ const other = markdownFiles(otherSrc).map(file => {
   if (meta.view && !hasView(meta.view)) {
     throw new Error(`_other/${file} names view "${meta.view}", but src/other/${meta.view} has no page.jsx or index.jsx`);
   }
-  return meta;
+  return withDescHtml(meta);
 });
 fs.writeFileSync(path.join(otherOut, 'other.json'), JSON.stringify(other));
 
-console.log(`Built ${posts.length} posts, ${projects.length} projects and ${other.length} other entries into src/content`);
+console.log(`Built ${posts.length} posts, ${work.length} work entries and ${other.length} other entries into src/content`);

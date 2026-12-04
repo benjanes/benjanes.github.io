@@ -64,7 +64,9 @@ class CardSlot extends Component {
       nextKF = keyFrames.next[this.props[forward ? 'directionNext' : 'directionNextReverse']];
       duration = 0.2;
     } else {
-      const mobileDir = forward ? 'TTB' : 'BTT';
+      // Stacked, cards move down the stack going forward, or up it if the
+      // carousel's newest card is at the bottom (stackUp).
+      const mobileDir = forward === !this.props.stackUp ? 'TTB' : 'BTT';
       currentKF = keyFrames.current[mobileDir];
       nextKF = keyFrames.next[mobileDir];
       duration = 0.15;

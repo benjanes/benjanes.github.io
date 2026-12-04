@@ -4,30 +4,30 @@ import { styles } from './styles.module.scss';
 
 import NavCard from '../../sections/NavCard';
 import CardSlot from '../../sections/CardSlot';
-import projects from '../../../content/projects/projects.json';
+import work from '../../../content/work/work.json';
 import { sectionIdx } from '../../../store';
 
-const maxProjIdx = projects.length - 1;
+const maxWorkIdx = work.length - 1;
 
-export default class Projects extends Component {
+export default class Work extends Component {
   constructor(props) {
     super(props);
 
-    const projIdx = sectionIdx(props.indices, 'projects');
+    const workIdx = sectionIdx(props.indices, 'work');
     this.state = {
       isAnimating: true,
-      offScreen: projIdx > 2,
-      cardOne: projects[projIdx - 2],
-      cardTwo: projects[projIdx - 1],
-      cardThree: projects[projIdx],
-      onDeck: projIdx < maxProjIdx,
+      offScreen: workIdx > 2,
+      cardOne: work[workIdx - 2],
+      cardTwo: work[workIdx - 1],
+      cardThree: work[workIdx],
+      onDeck: workIdx < maxWorkIdx,
     };
   }
 
   componentDidUpdate(prevProps) {
-    const projIdx = sectionIdx(this.props.indices, 'projects');
-    if (sectionIdx(prevProps.indices, 'projects') !== projIdx) {
-      this.updateCards(projIdx);
+    const workIdx = sectionIdx(this.props.indices, 'work');
+    if (sectionIdx(prevProps.indices, 'work') !== workIdx) {
+      this.updateCards(workIdx);
     }
   }
 
@@ -95,22 +95,25 @@ export default class Projects extends Component {
     tl.call(next);
   }
 
-  updateCards(projIdx) {
+  updateCards(workIdx) {
     const nextState = {
-      cardOne: projects[projIdx - 2],
-      cardTwo: projects[projIdx - 1],
-      cardThree: projects[projIdx],
+      cardOne: work[workIdx - 2],
+      cardTwo: work[workIdx - 1],
+      cardThree: work[workIdx],
       isAnimating: true
     };
 
-    nextState.offScreen = projIdx - 2 <= 0 ? false : true;
-    nextState.onDeck = projIdx >= maxProjIdx ? false : true;
+    nextState.offScreen = workIdx - 2 <= 0 ? false : true;
+    nextState.onDeck = workIdx >= maxWorkIdx ? false : true;
 
     this.setState(nextState, () => {
       this.animatingTimer = setTimeout(() => { this.setState({ isAnimating: false }); }, 1000);
     });
   }
 
+  // The cards read from the top left, down, then across: the first entry
+  // shown sits top left. Stepping forward, each card moves on toward the top
+  // left, the next entry coming in at the bottom right.
   render() {
     return (
       <div className={ `${styles} page-wrapper` }>
@@ -120,15 +123,16 @@ export default class Projects extends Component {
         >
           <CardSlot
             type='project'
-            current={ this.state.cardThree }
-            directionCurrent='TTB'
-            directionNext='TTB'
-            directionCurrentReverse='BTT'
-            directionNextReverse='BTT'
-            delayCurrent={ 0.5 }
-            delayNext={ 0.75 }
-            delayCurrentReverse={ 0 }
-            delayNextReverse={ 0.25 }
+            current={ this.state.cardOne }
+            directionCurrent='BTT'
+            directionNext='BTT'
+            directionCurrentReverse='TTB'
+            directionNextReverse='TTB'
+            delayCurrent={ 0 }
+            delayNext={ 0.25 }
+            delayCurrentReverse={ 0.5 }
+            delayNextReverse={ 0.75 }
+            stackUp={ true }
             isMediumSize={ this.props.isMediumSize }
           />
         </div>
@@ -137,7 +141,7 @@ export default class Projects extends Component {
           className='card'
         >
           <NavCard
-            parent='projects'
+            parent='work'
             homeAtTop={ true }
             includeDirBtns={ true }
             isAnimating={ this.state.isAnimating }
@@ -153,14 +157,15 @@ export default class Projects extends Component {
           <CardSlot
             type='project'
             current={ this.state.cardTwo }
-            directionCurrent='LTR'
-            directionNext='TTB'
-            directionCurrentReverse='BTT'
-            directionNextReverse='RTL'
+            directionCurrent='BTT'
+            directionNext='RTL'
+            directionCurrentReverse='LTR'
+            directionNextReverse='TTB'
             delayCurrent={ 0.25 }
             delayNext={ 0.5 }
             delayCurrentReverse={ 0.25 }
             delayNextReverse={ 0.5 }
+            stackUp={ true }
             isMediumSize={ this.props.isMediumSize }
           />
         </div>
@@ -170,15 +175,16 @@ export default class Projects extends Component {
         >
           <CardSlot
             type='project'
-            current={ this.state.cardOne }
-            directionCurrent='LTR'
-            directionNext='LTR'
-            directionCurrentReverse='RTL'
-            directionNextReverse='RTL'
-            delayCurrent={ 0 }
-            delayNext={ 0.25 }
-            delayCurrentReverse={ 0.5 }
-            delayNextReverse={ 0.75 }
+            current={ this.state.cardThree }
+            directionCurrent='RTL'
+            directionNext='RTL'
+            directionCurrentReverse='LTR'
+            directionNextReverse='LTR'
+            delayCurrent={ 0.5 }
+            delayNext={ 0.75 }
+            delayCurrentReverse={ 0 }
+            delayNextReverse={ 0.25 }
+            stackUp={ true }
             isMediumSize={ this.props.isMediumSize }
           />
         </div>
@@ -186,4 +192,3 @@ export default class Projects extends Component {
     );
   }
 }
-

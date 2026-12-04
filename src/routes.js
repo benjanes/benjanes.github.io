@@ -4,7 +4,7 @@ import Blog from './components/pages/Blog';
 import Other from './components/pages/Other';
 import OtherEntry from './components/pages/OtherEntry';
 import About from './components/pages/About';
-import Projects from './components/pages/Projects';
+import Work from './components/pages/Work';
 import Contact from './components/pages/Contact';
 import BlogPost from './components/pages/BlogPost';
 import { subCarousels } from './components/pages/CardCarousel';
@@ -24,7 +24,7 @@ const routes = [
   ...otherPages,
   { path: '/other/:view', Component: OtherEntry },
   { path: '/about', Component: About },
-  { path: '/projects', Component: Projects },
+  { path: '/work', Component: Work },
   { path: '/contact', Component: Contact },
   { path: '/:year/:month/:day/:filename', Component: BlogPost },
 ];

@@ -52,10 +52,10 @@
 
   .menu-item:nth-of-type(2) {
     &:after {
-      background-color: $projectsColor;
+      background-color: $workColor;
     }
     &:before {
-      background-image: $projectsGradient;
+      background-image: $workGradient;
     }
   }
 

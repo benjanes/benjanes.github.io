@@ -13,6 +13,13 @@ export function cardPath(type, content) {
   return null;
 }
 
+// A card's description: as rendered markdown if the content build made it
+// (work and other cards), otherwise as text.
+export function Desc({ content }) {
+  if (content.descHtml) return <p dangerouslySetInnerHTML={{ __html: content.descHtml }} />;
+  return content.desc ? <p>{ content.desc }</p> : null;
+}
+
 export default function ContentCard({ type, content, isMediumSize }) {
   if (type === 'photo') {
     return (
@@ -24,12 +31,13 @@ export default function ContentCard({ type, content, isMediumSize }) {
 
   const to = cardPath(type, content);
   const body = content && (
-    <div className='card-container'>
+    <div className={ `card-container${content.img ? ' has-img' : ''}` }>
+      { content.img && <img className='card-img' src={ content.img } alt='' /> }
       <h2>{ content.title }</h2>
       { isMediumSize && (
         <div className='addl-info'>
           <div className='addl-info-inner'>
-            <p>{ content.desc }</p>
+            <Desc content={ content } />
             { type === 'post' && <p>[{ content.tags.join(', ') }]</p> }
             { !to && <ProjectLinks content={ content } /> }
           </div>
