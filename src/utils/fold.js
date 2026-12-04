@@ -8,6 +8,8 @@
 // page then unfolds out of that slot, clockwise. Going back plays both in
 // reverse.
 
+import { swingIn, swingOut } from './swing';
+
 const CLOCKWISE = ['tl', 'tr', 'br', 'bl'];
 
 // The edge each slot shares with each of its neighbours.
@@ -33,25 +35,25 @@ export const clockwiseFrom = slot => [0, 1, 2, 3].map(i => neighbour(slot, i));
 // The hinge on the edge a slot shares with its next (+1) or previous (-1) slot.
 const hinge = (slot, by) => HINGES[SHARED_EDGE[slot][neighbour(slot, by)]];
 
+// Both play their cards as one eased sequence (see utils/swing), like the
+// other pages' folds, so a fold and the unfold after it meet without a hitch.
 function fold(tl, cells, order, by) {
-  for (const slot of order) {
+  const steps = order.map(slot => {
     const { transformOrigin, axis, angle } = hinge(slot, by);
-    tl
-      .set(cells[slot], { transformOrigin, backfaceVisibility: 'hidden' })
-      .to(cells[slot], { duration: DURATION, [axis]: angle, ease: 'power2.inOut' })
-      .set(cells[slot], { opacity: 0 });
-  }
+    tl.set(cells[slot], { transformOrigin, backfaceVisibility: 'hidden' });
+    return [cells[slot], { [axis]: angle }];
+  });
+  tl.add(swingOut(steps, { duration: DURATION }));
 }
 
 // `delay` leaves time for the page leaving to fold away first.
 function unfold(tl, cells, order, by, delay) {
-  for (const slot of order) {
+  const steps = order.map(slot => {
     const { transformOrigin, axis, angle } = hinge(slot, by);
     tl.set(cells[slot], { transformOrigin, [axis]: angle, backfaceVisibility: 'hidden' });
-  }
-  order.forEach((slot, i) => {
-    tl.to(cells[slot], { duration: DURATION, [hinge(slot, by).axis]: 0, ease: 'power2.out' }, i === 0 ? `+=${delay}` : undefined);
+    return [cells[slot], { [axis]: 0 }];
   });
+  tl.add(swingIn(steps, { duration: DURATION }), `+=${delay}`);
 }
 
 // A menu folds away into the slot of the card that was opened.

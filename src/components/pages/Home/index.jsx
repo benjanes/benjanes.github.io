@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { Component } from 'react';
 import { styles } from './styles.module.scss';
+import { swingIn, swingOut } from '../../../utils/swing';
 import MenuItem from '../../sections/MenuItem';
 
 export default class Home extends Component {
@@ -15,30 +16,19 @@ export default class Home extends Component {
         .set(this.$card3, { transformOrigin: '0% 50%', rotationY: 91, backfaceVisibility: 'hidden' })
         .set(this.$card4, { transformOrigin: '50% 0%', rotationX: -91, backfaceVisibility: 'hidden' });
       
+      const c1 = [this.$card1, { rotationY: 0 }];
+      const c2 = [this.$card2, { rotationX: 0 }];
+      const c3 = [this.$card3, { rotationY: 0 }];
+      const c4 = [this.$card4, { rotationX: 0 }];
+
       if (lastPath === '/contact') {
-        tl
-          .to(this.$card4, { duration: 0.25, rotationX: 0, ease: 'power2.out' }, '+=1')
-          .to(this.$card3, { duration: 0.25, rotationY: 0, ease: 'power2.out' })
-          .to(this.$card2, { duration: 0.25, rotationX: 0, ease: 'power2.out' })
-          .to(this.$card1, { duration: 0.25, rotationY: 0, ease: 'power2.out' });
+        tl.add(swingIn([c4, c3, c2, c1]), '+=1');
       } else if (lastPath === '/work') {
-        tl
-          .to(this.$card1, { duration: 0.25, rotationY: 0, ease: 'power2.out' }, '+=1')
-          .to(this.$card4, { duration: 0.25, rotationX: 0, ease: 'power2.out' })
-          .to(this.$card3, { duration: 0.25, rotationY: 0, ease: 'power2.out' })
-          .to(this.$card2, { duration: 0.25, rotationX: 0, ease: 'power2.out' });
+        tl.add(swingIn([c1, c4, c3, c2]), '+=1');
       } else if (lastPath === '/about') {
-        tl
-          .to(this.$card2, { duration: 0.25, rotationX: 0, ease: 'power2.out' }, '+=1.4')
-          .to(this.$card1, { duration: 0.25, rotationY: 0, ease: 'power2.out' })
-          .to(this.$card4, { duration: 0.25, rotationX: 0, ease: 'power2.out' })
-          .to(this.$card3, { duration: 0.25, rotationY: 0, ease: 'power2.out' });
+        tl.add(swingIn([c2, c1, c4, c3]), '+=1.4');
       } else if (lastPath === '/other' || lastPath === '/blog') {
-        tl
-          .to(this.$card3, { duration: 0.25, rotationY: 0, ease: 'power2.out' }, '+=1')
-          .to(this.$card2, { duration: 0.25, rotationX: 0, ease: 'power2.out' })
-          .to(this.$card1, { duration: 0.25, rotationY: 0, ease: 'power2.out' })
-          .to(this.$card4, { duration: 0.25, rotationX: 0, ease: 'power2.out' });
+        tl.add(swingIn([c3, c2, c1, c4]), '+=1');
       } else {
         tl
           .set(this.$card1, { rotationY: 0, x: '-100%' })
@@ -72,46 +62,19 @@ export default class Home extends Component {
         .set(this.$card3, { transformOrigin: '0% 50%', backfaceVisibility: 'hidden' })
         .set(this.$card4, { transformOrigin: '50% 0%', backfaceVisibility: 'hidden' });
         
+      const c1 = [this.$card1, { rotationY: -91 }];
+      const c2 = [this.$card2, { rotationX: 91 }];
+      const c3 = [this.$card3, { rotationY: 91 }];
+      const c4 = [this.$card4, { rotationX: -91 }];
+
       if (nextPath === '/contact') {
-        tl
-          .to(this.$card1, { duration: 0.25, rotationY: -91, ease: 'power2.inOut' })
-          .set(this.$card1, { opacity: 0 })
-          .to(this.$card2, { duration: 0.25, rotationX: 91, ease: 'power2.inOut' })
-          .set(this.$card2, { opacity: 0 })
-          .to(this.$card3, { duration: 0.25, rotationY: 91, ease: 'power2.inOut' })
-          .set(this.$card3, { opacity: 0 })
-          .to(this.$card4, { duration: 0.25, rotationX: -91, ease: 'power2.inOut' })
-          .set(this.$card4, { opacity: 0 });
+        tl.add(swingOut([c1, c2, c3, c4]));
       } else if (nextPath === '/work') {
-        tl
-          .to(this.$card2, { duration: 0.25, rotationX: 91, ease: 'power2.inOut' })
-          .set(this.$card2, { opacity: 0 })
-          .to(this.$card3, { duration: 0.25, rotationY: 91, ease: 'power2.inOut' })
-          .set(this.$card3, { opacity: 0 })
-          .to(this.$card4, { duration: 0.25, rotationX: -91, ease: 'power2.inOut' })
-          .set(this.$card4, { opacity: 0 })
-          .to(this.$card1, { duration: 0.25, rotationY: -91, ease: 'power2.inOut' })
-          .set(this.$card1, { opacity: 0 });
+        tl.add(swingOut([c2, c3, c4, c1]));
       } else if (nextPath === '/about') {
-        tl
-          .to(this.$card3, { duration: 0.25, rotationY: 91, ease: 'power2.inOut' })
-          .set(this.$card3, { opacity: 0 })
-          .to(this.$card4, { duration: 0.25, rotationX: -91, ease: 'power2.inOut' })
-          .set(this.$card4, { opacity: 0 })
-          .to(this.$card1, { duration: 0.25, rotationY: -91, ease: 'power2.inOut' })
-          .set(this.$card1, { opacity: 0 })
-          .to(this.$card2, { duration: 0.25, rotationX: 91, ease: 'power2.inOut' })
-          .set(this.$card2, { opacity: 0 });
+        tl.add(swingOut([c3, c4, c1, c2]));
       } else if (nextPath === '/other' || nextPath === '/blog') {
-        tl
-          .to(this.$card4, { duration: 0.25, rotationX: -91, ease: 'power2.inOut' })
-          .set(this.$card4, { opacity: 0 })
-          .to(this.$card1, { duration: 0.25, rotationY: -91, ease: 'power2.inOut' })
-          .set(this.$card1, { opacity: 0 })
-          .to(this.$card2, { duration: 0.25, rotationX: 91, ease: 'power2.inOut' })
-          .set(this.$card2, { opacity: 0 })
-          .to(this.$card3, { duration: 0.25, rotationY: 91, ease: 'power2.inOut' })
-          .set(this.$card3, { opacity: 0 });
+        tl.add(swingOut([c4, c1, c2, c3]));
       } else {
         tl
           .fromTo(this.$card1, { x: '0%' }, { duration: 0.45, x: '-100%', ease: 'power2.inOut' }, 0.15)

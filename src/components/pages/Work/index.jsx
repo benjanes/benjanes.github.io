@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { Component } from 'react';
 import { styles } from './styles.module.scss';
+import { swingIn, swingOut } from '../../../utils/swing';
 
 import NavCard from '../../sections/NavCard';
 import CardSlot from '../../sections/CardSlot';
@@ -49,10 +50,12 @@ export default class Work extends Component {
         .set(this.$card2, { transformOrigin: '0% 50%', rotationY: 91, backfaceVisibility: 'hidden' })
         .set(this.$card3, { transformOrigin: '50% 0%', rotationX: -91, backfaceVisibility: 'hidden' })
         .set(this.$card4, { transformOrigin: '100% 50%', rotationY: -91, backfaceVisibility: 'hidden' })
-        .to(this.$card2, { duration: 0.25, rotationY: 0, ease: 'power2.out' }, '+=1')
-        .to(this.$card3, { duration: 0.25, rotationX: 0, ease: 'power2.out' })
-        .to(this.$card4, { duration: 0.25, rotationY: 0, ease: 'power2.out' })
-        .to(this.$card1, { duration: 0.25, rotationX: 0, ease: 'power2.out' });
+        .add(swingIn([
+          [this.$card2, { rotationY: 0 }],
+          [this.$card3, { rotationX: 0 }],
+          [this.$card4, { rotationY: 0 }],
+          [this.$card1, { rotationX: 0 }]
+        ]), '+=1');
     } else {
       let cards = [this.$card2, this.$card1, this.$card4, this.$card3];
       tl
@@ -76,14 +79,12 @@ export default class Work extends Component {
         .set(this.$card2, { transformOrigin: '0% 50%', backfaceVisibility: 'hidden' })
         .set(this.$card3, { transformOrigin: '50% 0%', backfaceVisibility: 'hidden' })
         .set(this.$card4, { transformOrigin: '100% 50%', backfaceVisibility: 'hidden' })
-        .to(this.$card1, { duration: 0.25, rotationX: 91, ease: 'power2.inOut' })
-        .set(this.$card1, { opacity: 0 })
-        .to(this.$card4, { duration: 0.25, rotationY: -91, ease: 'power2.inOut' })
-        .set(this.$card4, { opacity: 0 })
-        .to(this.$card3, { duration: 0.25, rotationX: -91, ease: 'power2.inOut' })
-        .set(this.$card3, { opacity: 0 })
-        .to(this.$card2, { duration: 0.25, rotationY: 91, ease: 'power2.inOut' })
-        .set(this.$card2, { opacity: 0 });
+        .add(swingOut([
+          [this.$card1, { rotationX: 91 }],
+          [this.$card4, { rotationY: -91 }],
+          [this.$card3, { rotationX: -91 }],
+          [this.$card2, { rotationY: 91 }]
+        ]));
     } else {
       let cards = [this.$card3, this.$card4, this.$card1, this.$card2];
       

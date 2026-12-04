@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { Component } from 'react';
 import { styles } from './styles.module.scss';
+import { swingIn, swingOut } from '../../../utils/swing';
 
 import NavCard from '../../sections/NavCard';
 
@@ -15,11 +16,13 @@ export default class Contact extends Component {
         .set(this.$btn3, { transformOrigin: '0% 50%', rotationY: 91, backfaceVisibility: 'hidden' })
         .set(this.$btn1, { transformOrigin: '50% 100%', rotationX: 91, backfaceVisibility: 'hidden' })
         .set(this.$btn0, { transformOrigin: '100% 50%', rotationY: -91, backfaceVisibility: 'hidden' })
-        .to(this.$panel1, { duration: 0.25, rotationX: 0, ease: 'power2.out' }, '+=1')
-        .to(this.$btn2, { duration: 0.1875, rotationY: 0, ease: 'power2.out' })
-        .to(this.$btn3, { duration: 0.1875, rotationY: 0, ease: 'power2.out' })
-        .to(this.$btn1, { duration: 0.1875, rotationX: 0, ease: 'power2.out' })
-        .to(this.$btn0, { duration: 0.1875, rotationY: 0, ease: 'power2.out' });
+        .add(swingIn([
+          [this.$panel1, { rotationX: 0 }],
+          [this.$btn2, { rotationY: 0, duration: 0.1875 }],
+          [this.$btn3, { rotationY: 0, duration: 0.1875 }],
+          [this.$btn1, { rotationX: 0, duration: 0.1875 }],
+          [this.$btn0, { rotationY: 0, duration: 0.1875 }]
+        ]), '+=1');
     } else {
       tl
         .set(this.$panel1, { x: '-100%', backfaceVisibility: 'hidden' })
@@ -44,16 +47,13 @@ export default class Contact extends Component {
         .set(this.$btn3, { transformOrigin: '0% 50%', rotationY: 0, backfaceVisibility: 'hidden' })
         .set(this.$btn1, { transformOrigin: '50% 100%', rotationX: 0, backfaceVisibility: 'hidden' })
         .set(this.$btn0, { transformOrigin: '100% 50%', rotationY: 0, backfaceVisibility: 'hidden' })
-        .to(this.$btn0, { duration: 0.1875, rotationY: -91, ease: 'power2.inOut' })
-        .set(this.$btn0, { opacity: 0 })
-        .to(this.$btn1, { duration: 0.1875, rotationX: 91, ease: 'power2.inOut' })
-        .set(this.$btn1, { opacity: 0 })
-        .to(this.$btn3, { duration: 0.1875, rotationY: 91, ease: 'power2.inOut' })
-        .set(this.$btn3, { opacity: 0 })
-        .to(this.$btn2, { duration: 0.1875, rotationY: 91, ease: 'power2.inOut' })
-        .set(this.$btn2, { opacity: 0 })
-        .to(this.$panel1, { duration: 0.25, rotationX: 91, ease: 'power2.inOut' })
-        .set(this.$panel1, { opacity: 0 });
+        .add(swingOut([
+          [this.$btn0, { rotationY: -91, duration: 0.1875 }],
+          [this.$btn1, { rotationX: 91, duration: 0.1875 }],
+          [this.$btn3, { rotationY: 91, duration: 0.1875 }],
+          [this.$btn2, { rotationY: 91, duration: 0.1875 }],
+          [this.$panel1, { rotationX: 91 }]
+        ]));
     } else {
       tl
         .set([this.$panel1, this.$btn0, this.$btn1, this.$btn2, this.$btn3], { x: '0%', y: '0%', backfaceVisibility: 'hidden' })
