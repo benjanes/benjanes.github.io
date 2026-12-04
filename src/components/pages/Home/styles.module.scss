@@ -61,10 +61,10 @@
 
   .menu-item:nth-of-type(3) {
     &:after {
-      background-color: $blogColor;
+      background-color: $otherColor;
     }
     &:before {
-      background-image: $blogGradient;
+      background-image: $otherGradient;
     }
   }
 

@@ -20,6 +20,9 @@ const keyFrames = {
   }
 };
 
+// Photos can share a title-less run, so they're told apart by id.
+const cardKey = card => card && (card.id ?? card.title);
+
 class CardSlot extends Component {
   constructor(props) {
     super(props);
@@ -34,7 +37,7 @@ class CardSlot extends Component {
 
   componentDidUpdate(prevProps) {
     const { current } = this.props;
-    if (current !== prevProps.current && current.title !== this.state.post.title) {
+    if (current !== prevProps.current && cardKey(current) !== cardKey(this.state.post)) {
       this.setState({ next: current }, this.startTransition);
     }
   }
@@ -83,7 +86,8 @@ class CardSlot extends Component {
     return (
       <div
         className={ styles }
-        onClick={ this.props.isMediumSize ? undefined : this.handleClick }
+        // Small screens show a card's detail on tap; photos open larger anywhere.
+        onClick={ this.props.isMediumSize && this.props.type !== 'photo' ? undefined : this.handleClick }
       >
         <div
           ref={ next => { this.$next = next; } }

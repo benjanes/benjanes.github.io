@@ -96,6 +96,12 @@ h1, h2, h3, h4, h5 {
     }
   }
 
+  &.other {
+    &:before {
+      background-color: $otherColor;
+    }
+  }
+
   &.contact {
     &:before {
       background-color: $contactColor;

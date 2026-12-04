@@ -13,15 +13,14 @@ const appSlice = createSlice({
   name: 'app',
   initialState: {
     post: null,
-    postIdx: 2,
-    projIdx: 2,
+    // Each carousel's current card index, by section; see sectionIdx.
+    indices: {},
     transitionDirection: null,
     isOverlayShown: false,
     overlayDetail: null,
   },
   reducers: {
-    setPostIdx: (state, { payload }) => { state.postIdx = payload; },
-    setProjIdx: (state, { payload }) => { state.projIdx = payload; },
+    setIdx: (state, { payload: { section, idx } }) => { state.indices[section] = idx; },
     setTransitionDirection: (state, { payload }) => { state.transitionDirection = payload; },
     setShowOverlay: (state, { payload }) => { state.isOverlayShown = payload; },
     setOverlayDetail: (state, { payload }) => { state.overlayDetail = payload; },
@@ -31,7 +30,10 @@ const appSlice = createSlice({
   },
 });
 
-export const { setPostIdx, setProjIdx, setTransitionDirection, setShowOverlay, setOverlayDetail } = appSlice.actions;
+// A carousel starts with its first three cards showing.
+export const sectionIdx = (indices, section) => indices[section] ?? 2;
+
+export const { setIdx, setTransitionDirection, setShowOverlay, setOverlayDetail } = appSlice.actions;
 
 export const store = configureStore({
   reducer: { app: appSlice.reducer },

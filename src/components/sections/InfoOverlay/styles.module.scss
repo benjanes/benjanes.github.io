@@ -31,4 +31,22 @@
       color: #000;
     }
   }
+
+  &.photo-overlay {
+    display: flex;
+    flex-direction: column;
+    z-index: 1001;
+
+    img {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      object-fit: contain;
+      margin: 8px 0;
+    }
+
+    p {
+      margin: 0 0 0.4em;
+    }
+  }
 }

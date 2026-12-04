@@ -12,3 +12,8 @@ $contactGradient: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 100%);
 $projectsGradient: linear-gradient(45deg, #6a85b6 0%, #bac8e0 100%);
 $blogGradient: linear-gradient(45deg, #8db7fd 0%, #c2e9fb 100%);
 $aboutGradient: linear-gradient(45deg, #cd9cf2 0%, #f6f3ff 100%);
+
+// Other has blog's old spot on the home menu, and its colors for now.
+$otherColor: $blogColor;
+$otherLight: $blogLight;
+$otherGradient: $blogGradient;

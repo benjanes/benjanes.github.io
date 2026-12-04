@@ -1,32 +1,31 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { setPostIdx, setProjIdx, setTransitionDirection } from '../../../store';
+import { sectionIdx, setIdx, setTransitionDirection } from '../../../store';
 import { styles } from './styles.module.scss';
 
-export default function NavCard({ parent, homeAtTop, includeDirBtns, isAnimating, isMediumSize, onDeck, offScreen }) {
+export default function NavCard({ parent, title: titleText = parent, homeTo = '/', homeIcon = 'fa-house', homeAtTop, includeDirBtns, isAnimating, isMediumSize, onDeck, offScreen }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { postIdx, projIdx } = useSelector(state => state.app);
+  const indices = useSelector(state => state.app.indices);
 
   const step = (direction, delta) => {
     if (isAnimating) return;
     dispatch(setTransitionDirection(direction));
-    if (parent === 'blog') dispatch(setPostIdx(postIdx + delta));
-    else if (parent === 'projects') dispatch(setProjIdx(projIdx + delta));
+    dispatch(setIdx({ section: parent, idx: sectionIdx(indices, parent) + delta }));
   };
 
   const handleHomeClick = e => {
     e.preventDefault();
     if (isAnimating) return;
-    navigate('/');
+    navigate(homeTo);
   };
 
   const homeBtn = (
-    <a className='home-btn' onClick={ handleHomeClick } href='/'>
-      <span><i className='fa-solid fa-house' /></span>
+    <a className='home-btn' onClick={ handleHomeClick } href={ homeTo }>
+      <span><i className={ `fa-solid ${ homeIcon }` } /></span>
     </a>
   );
-  const title = <div className='title'><h2>{ parent }</h2></div>;
+  const title = <div className='title'><h2>{ titleText }</h2></div>;
   const titleFirst = homeAtTop || !isMediumSize;
 
   return (

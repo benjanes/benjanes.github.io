@@ -19,6 +19,37 @@ matter. `npm run content` (run automatically before `dev` and `build`) turns
 them into JSON under `src/content`, which is generated and not committed. Each
 post becomes its own small chunk, loaded when the post is opened.
 
+The blog is off the home menu for now (its spot is "other"), but `/blog` and
+post URLs still work.
+
+Cards on the "other" page live in `_other`, in file order. A card with only
+`title`, `desc` and links (`mainLink`, `ghLink`, `cpLink`) behaves like a
+project card. A card with `view: <name>` opens `/other/<name>`, which renders
+the default export of `src/other/<name>/index.jsx`, loaded only when opened.
+The content build fails if a card names a view that doesn't exist.
+A view that is a whole page, with its own transitions, is
+`src/other/<name>/page.jsx` instead; `src/other/running` is one.
+
+## Strava photos
+
+The "things seen while running" page shows photos from recent public runs on
+Strava. `npm run strava` copies them into `public/strava` and writes
+`src/other/running/photos.json`; commit both. The build never calls Strava.
+Only runs visible to Everyone are used, and saved photos are resized with
+their metadata (GPS included) removed.
+
+Setting up, once:
+
+1. Create an API app at https://www.strava.com/settings/api, with its
+   Authorization Callback Domain set to `localhost`.
+2. Copy `.env.example` to `.env` (git-ignored) and fill in the app's client ID
+   and secret.
+3. `npm run strava:auth`, open the link it prints, and approve. This saves a
+   refresh token to `.env`.
+
+Strava's brand guidelines ask for a "View on Strava" link wherever its data is
+shown, which each photo has.
+
 ## Route transitions
 
 Each page is a class component with `componentWillEnter(done)`,

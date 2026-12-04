@@ -5,6 +5,7 @@ import { styles } from './styles.module.scss';
 import NavCard from '../../sections/NavCard';
 import CardSlot from '../../sections/CardSlot';
 import projects from '../../../content/projects/projects.json';
+import { sectionIdx } from '../../../store';
 
 const maxProjIdx = projects.length - 1;
 
@@ -12,19 +13,21 @@ export default class Projects extends Component {
   constructor(props) {
     super(props);
 
+    const projIdx = sectionIdx(props.indices, 'projects');
     this.state = {
       isAnimating: true,
-      offScreen: props.projIdx > 2,
-      cardOne: projects[props.projIdx - 2],
-      cardTwo: projects[props.projIdx - 1],
-      cardThree: projects[props.projIdx],
-      onDeck: props.projIdx < maxProjIdx,
+      offScreen: projIdx > 2,
+      cardOne: projects[projIdx - 2],
+      cardTwo: projects[projIdx - 1],
+      cardThree: projects[projIdx],
+      onDeck: projIdx < maxProjIdx,
     };
   }
 
   componentDidUpdate(prevProps) {
-    if (prevProps.projIdx !== this.props.projIdx) {
-      this.updateCards(this.props.projIdx);
+    const projIdx = sectionIdx(this.props.indices, 'projects');
+    if (sectionIdx(prevProps.indices, 'projects') !== projIdx) {
+      this.updateCards(projIdx);
     }
   }
 

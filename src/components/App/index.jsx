@@ -12,7 +12,7 @@ const isMedium = () => window.innerWidth > 768;
 export default function App() {
   const { pathname } = useLocation();
   const dispatch = useDispatch();
-  const { postIdx, projIdx, isOverlayShown, overlayDetail } = useSelector(state => state.app);
+  const { indices, isOverlayShown, overlayDetail } = useSelector(state => state.app);
   const [isMediumSize, setIsMediumSize] = useState(isMedium);
 
   // The page entering animates differently depending on where it came from.
@@ -41,10 +41,10 @@ export default function App() {
       <TransitionGroup component='div' className='main-transition'>
         <Page
           key={ pathname }
+          pathname={ pathname }
           params={ params }
           lastPath={ lastPath }
-          postIdx={ postIdx }
-          projIdx={ projIdx }
+          indices={ indices }
           isMediumSize={ isMediumSize }
         />
       </TransitionGroup>
@@ -57,7 +57,7 @@ export default function App() {
           />
         ) }
       </TransitionGroup>
-      <div className={ `app-bg ${ pathname.slice(1) }` }></div>
+      <div className={ `app-bg ${ pathname.split('/')[1] }` }></div>
     </div>
   );
 }

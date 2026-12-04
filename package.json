@@ -6,6 +6,8 @@
   "description": "www.benjanes.com: a React blog with folding route transitions",
   "scripts": {
     "content": "node scripts/build-content.js",
+    "strava:auth": "node scripts/strava-auth.js",
+    "strava": "node scripts/sync-strava.js",
     "predev": "npm run content",
     "dev": "vite",
     "prebuild": "npm run content",
@@ -30,6 +32,7 @@
     "marked": "^18.4.0",
     "marked-gfm-heading-id": "^4.1.4",
     "sass-embedded": "^1.108.2",
+    "sharp": "^0.35.6",
     "vite": "^8.4.1"
   }
 }
