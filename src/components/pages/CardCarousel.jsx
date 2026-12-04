@@ -251,7 +251,7 @@ export default class CardCarousel extends Component {
           <div
             key={ slot }
             ref={ el => { this.cells[slot] = el; } }
-            className={ `card ${ slot === this.navSlot ? '' : 'dim-item' }` }
+            className={ `card ${ slot === this.navSlot ? 'nav-cell' : 'dim-item' }` }
             // On small screens the cells stack: nav card first, then newest.
             style={{ '--stack-order': order.indexOf(slot) }}
           >

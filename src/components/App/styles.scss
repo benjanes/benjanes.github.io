@@ -54,6 +54,14 @@ h1, h2, h3, h4, h5 {
   flex-wrap: wrap;
 }
 
+// A menu's nav card (title and controls) sits above its content cards.
+// Stepping a carousel slides cards out of their cells, and stacked on small
+// screens the top card's way out is over the nav card. The stack's order
+// puts the nav card first, which would otherwise paint it under the cards.
+.nav-cell {
+  z-index: 1;
+}
+
 // Hover dimming for menus: put dim-group on a menu's container and dim-item
 // on each of its cards. While one card is hovered, the others darken. Leave
 // dim-item off a nav card (title and controls): it never dims, and hovering it

@@ -139,7 +139,7 @@ export default class Work extends Component {
         </div>
         <div
           ref={ card => { this.$card2 = card; } }
-          className='card'
+          className='card nav-cell'
         >
           <NavCard
             parent='work'
