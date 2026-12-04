@@ -54,6 +54,22 @@ h1, h2, h3, h4, h5 {
   flex-wrap: wrap;
 }
 
+// Hover dimming for menus: put dim-group on a menu's container and dim-item
+// on each of its cards. While one card is hovered, the others darken. Leave
+// dim-item off a nav card (title and controls): it never dims, and hovering it
+// dims nothing. A page can set --dim-filter on its styles to dim its cards
+// some other way. Only for devices that really hover: on touch, a tapped card
+// would stay "hovered".
+.dim-item {
+  transition: filter 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dim-group:has(.dim-item:hover) .dim-item:not(:hover) {
+    filter: var(--dim-filter, brightness(0.65));
+  }
+}
+
 .app-bg {
   position: fixed;
   left: 24px;

@@ -117,10 +117,10 @@ export default class Work extends Component {
   // left, the next entry coming in at the bottom right.
   render() {
     return (
-      <div className={ `${styles} page-wrapper` }>
+      <div className={ `${styles} page-wrapper dim-group` }>
         <div
           ref={ card => { this.$card1 = card; } }
-          className='card'
+          className='card dim-item'
         >
           <CardSlot
             type='project'
@@ -153,7 +153,7 @@ export default class Work extends Component {
         </div>
         <div
           ref={ card => { this.$card4 = card; } }
-          className='card'
+          className='card dim-item'
         >
           <CardSlot
             type='project'
@@ -172,7 +172,7 @@ export default class Work extends Component {
         </div>
         <div
           ref={ card => { this.$card3 = card; } }
-          className='card'
+          className='card dim-item'
         >
           <CardSlot
             type='project'

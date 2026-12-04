@@ -94,10 +94,10 @@ export default class Home extends Component {
 
   render() {
     return (
-      <div className={ `${styles} page-wrapper` }>
+      <div className={ `${styles} page-wrapper dim-group` }>
         <div
           ref={ card => { this.$card1 = card; } }
-          className='menu-item'
+          className='menu-item dim-item'
         >
           <MenuItem to='/contact' bgColor=''>
             <h1>contact</h1>
@@ -105,7 +105,7 @@ export default class Home extends Component {
         </div>
         <div
           ref={ card => { this.$card2 = card; } }
-          className='menu-item'
+          className='menu-item dim-item'
         >
           <MenuItem to='/work' bgColor=''>
             <h1>work</h1>
@@ -113,7 +113,7 @@ export default class Home extends Component {
         </div>
         <div
           ref={ card => { this.$card4 = card; } }
-          className='menu-item'
+          className='menu-item dim-item'
         >
           <MenuItem to='/other' bgColor=''>
             <h1>other</h1>
@@ -121,7 +121,7 @@ export default class Home extends Component {
         </div>
         <div
           ref={ card => { this.$card3 = card; } }
-          className='menu-item'
+          className='menu-item dim-item'
         >
           <MenuItem to='/about' bgColor=''>
             <h1>about</h1>
