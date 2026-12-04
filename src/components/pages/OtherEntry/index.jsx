@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { Component, Suspense, lazy } from 'react';
 import { Link } from 'react-router';
+import other from '../../../content/other/other.json';
 import { styles } from './styles.module.scss';
 
 // An entry on the other page that needs more than a card has its own view,
@@ -10,6 +11,9 @@ const views = Object.fromEntries(
     ([file, load]) => [file.split('/').at(-2), lazy(load)]
   )
 );
+
+// A card with `layout: full` gets the whole page for its view, edge to edge.
+const fullViews = new Set(other.filter(entry => entry.layout === 'full').map(entry => entry.view));
 
 export default class OtherEntry extends Component {
   componentWillEnter(next) {
@@ -36,10 +40,11 @@ export default class OtherEntry extends Component {
   }
 
   render() {
-    const View = views[this.props.params.view];
+    const { view } = this.props.params;
+    const View = views[view];
 
     return (
-      <div ref={ el => { this.$root = el; } } className={ styles }>
+      <div ref={ el => { this.$root = el; } } className={ `${styles}${fullViews.has(view) ? ' full' : ''}` }>
         <div
           className='entry-nav-btn'
           ref={ btn => { this.$btn1 = btn; } }

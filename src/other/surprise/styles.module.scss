@@ -1,0 +1,13 @@
+:local(.styles) {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  canvas {
+    display: block;
+    width: min(100vh, calc(100vw - 24px));
+    height: min(100vh, calc(100vw - 24px));
+  }
+}
