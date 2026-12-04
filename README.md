@@ -50,6 +50,21 @@ Setting up, once:
 Strava's brand guidelines ask for a "View on Strava" link wherever its data is
 shown, which each photo has.
 
+## Instagram pictures
+
+The "pictures made while seated" page shows the first picture of each recent
+Instagram post that isn't only video. Instagram's API only serves professional
+accounts, so they come from a data export instead: in Instagram, Accounts
+Center, Your information and permissions, Download your information; choose
+the account, "Some of your information", Posts, format JSON, high media
+quality (JSON or HTML both work). When it arrives,
+
+    npm run instagram -- ~/Downloads/<the export, zip or folder>
+
+copies the pictures into `public/instagram` and writes
+`src/other/seated/photos.json`; commit both. Exports don't include posts'
+URLs, so each picture links to the profile.
+
 ## Route transitions
 
 Each page is a class component with `componentWillEnter(done)`,

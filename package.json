@@ -8,6 +8,7 @@
     "content": "node scripts/build-content.js",
     "strava:auth": "node scripts/strava-auth.js",
     "strava": "node scripts/sync-strava.js",
+    "instagram": "node scripts/import-instagram.js",
     "predev": "npm run content",
     "dev": "vite",
     "prebuild": "npm run content",

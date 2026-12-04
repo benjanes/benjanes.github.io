@@ -32,7 +32,7 @@ export default class InfoOverlay extends Component {
 						X
 					</button>
 				</div>
-				<img src={ detail.img } alt={ detail.caption || detail.activity } />
+				<img src={ detail.img } alt={ detail.caption || detail.activity || '' } />
 				<PhotoInfo photo={ detail } />
 			</div>
 		);
