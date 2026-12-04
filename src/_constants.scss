@@ -1,0 +1,19 @@
+$contactColor: #ff9a9e;
+$workColor: #6a85b6;
+$blogColor: #8db7fd;
+$aboutColor: #cd9cf2;
+
+$contactLight: #fad0c4;
+$workLight: #bac8e0;
+$blogLight: #c2e9fb;
+$aboutLight: #f6f3ff;
+
+$contactGradient: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 100%);
+$workGradient: linear-gradient(45deg, #6a85b6 0%, #bac8e0 100%);
+$blogGradient: linear-gradient(45deg, #8db7fd 0%, #c2e9fb 100%);
+$aboutGradient: linear-gradient(45deg, #cd9cf2 0%, #f6f3ff 100%);
+
+// Other has blog's old spot on the home menu, and its colors for now.
+$otherColor: $blogColor;
+$otherLight: $blogLight;
+$otherGradient: $blogGradient;

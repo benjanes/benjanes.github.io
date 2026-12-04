@@ -1,0 +1,198 @@
+@use '../../constants' as *;
+
+body {
+  margin: 0;
+  font-family: 'Roboto Mono', monospace;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+}
+
+.site-header {
+  position: fixed;
+  width: 24px;
+  border-right: 1px solid #fff;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  background-color: #000;
+  z-index: 1000;
+
+  .header-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #fff;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    font-size: 20px;
+    padding-bottom: 6px;
+    letter-spacing: 0em;
+    transition: letter-spacing 0.2s;
+  }
+
+  &:hover {
+    h1 {
+      letter-spacing: 0.15em;
+    }
+  }
+}
+
+.page-wrapper {
+  height: 100vh;
+  width: calc(100vw - 24px);
+  position: fixed;
+  left: 24px;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+// A menu's nav card (title and controls) sits above its content cards.
+// Stepping a carousel slides cards out of their cells, and stacked on small
+// screens the top card's way out is over the nav card. The stack's order
+// puts the nav card first, which would otherwise paint it under the cards.
+.nav-cell {
+  z-index: 1;
+}
+
+// Hover dimming for menus: put dim-group on a menu's container and dim-item
+// on each of its cards. While one card is hovered, the others darken. Leave
+// dim-item off a nav card (title and controls): it never dims, and hovering it
+// dims nothing. A page can set --dim-filter on its styles to dim its cards
+// some other way. Only for devices that really hover: on touch, a tapped card
+// would stay "hovered".
+.dim-item {
+  transition: filter 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dim-group:has(.dim-item:hover) .dim-item:not(:hover) {
+    filter: var(--dim-filter, brightness(0.65));
+  }
+}
+
+$grain-scale: 1.4;
+
+.app-bg {
+  position: fixed;
+  left: 24px;
+  top: 0;
+  width: calc(100% - 24px);
+  z-index: -2;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-image: radial-gradient(farthest-corner at 45px 45px , #fff 0%, rgba(0, 0, 0, 0.75) 100%);
+
+  &:before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-color: #fff;
+    z-index: -3;
+    opacity: 0.4;
+    transition: background-color 1s;
+  }
+
+  // Grain: a grey noise tile (scripts/make-grain.js) blended over the
+  // background. Under overlay, mid grey changes nothing, so the noise only
+  // lightens and darkens what's there. --grain-blend and --grain-opacity
+  // tune it. The tile is drawn a little over a screen pixel to a noise
+  // pixel, by $grain-scale: at 1 it's as fine as grain gets, and any smaller
+  // the noise averages away.
+  &:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/img/grain.png');
+    background-repeat: repeat;
+    background-size: calc(256px * #{$grain-scale});
+    mix-blend-mode: var(--grain-blend, overlay);
+    opacity: var(--grain-opacity, 0.25);
+    pointer-events: none;
+
+    @media (min-resolution: 2dppx) {
+      background-size: calc(128px * #{$grain-scale});
+    }
+
+    @media (min-resolution: 3dppx) {
+      background-size: calc(256px / 3 * #{$grain-scale});
+    }
+  }
+
+  &.work {
+    &:before {
+      background-color: $workColor;
+    }
+  }
+
+  &.about {
+    &:before {
+      background-color: $aboutColor;
+    }
+  }
+
+  &.blog {
+    &:before {
+      background-color: $blogColor;
+    }
+  }
+
+  &.other {
+    &:before {
+      background-color: $otherColor;
+    }
+  }
+
+  &.contact {
+    &:before {
+      background-color: $contactColor;
+    }
+  }
+}
+
+@keyframes slideBgLeft {
+  0% {
+    background-position-x: 0;
+  }
+  100% {
+    background-position-x: -2vw;
+  }
+}
+
+@keyframes slideBgRight {
+  0% {
+    background-position-x: 0;
+  }
+  100% {
+    background-position-x: 2vw;
+  }
+}
+
+@keyframes slideBgUp {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: -2vh;
+  }
+}
+
+@keyframes slideBgDown {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: 2vh;
+  }
+}

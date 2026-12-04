@@ -1,0 +1,44 @@
+@use 'sass:color';
+@use '../../../constants' as *;
+
+:local(.styles) {
+  .card {
+    backface-visibility: hidden;
+    width: 50%;
+    height: 50vh;
+    position: relative;
+    transform: perspective(500px);
+  }
+
+  // Other's three entries fit its cards, so its nav card has no arrows: the
+  // title and home button take half the card each.
+  .home-btn {
+    height: 50%;
+  }
+
+  .title {
+    height: 50%;
+    background-image: $otherGradient;
+  }
+
+  .card-holder .card-container-outer {
+    background-color: $otherColor;
+    border: 1px solid color.adjust($otherColor, $lightness: -10%);
+  }
+}
+
+@media (max-width: 768px) {
+  :local(.styles) {
+    height: 100%;
+
+    .card {
+      width: 100%;
+      height: 25%;
+      order: var(--stack-order); // nav card first, then newest (see CardCarousel)
+    }
+
+    .home-btn, .title {
+      height: 50%;
+    }
+  }
+}

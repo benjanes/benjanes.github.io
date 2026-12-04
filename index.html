@@ -1,6 +1,21 @@
----
-layout: home
-title: "BenJanes.com"
-jsfiles:
- - "/assets/js/home.js"
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ben Janes</title>
+  <script>
+    // Deep links on static hosts: 404.html stores the requested URL and
+    // redirects to /, and this puts the URL back before the router starts.
+    (function () {
+      var redirect = sessionStorage.redirect;
+      delete sessionStorage.redirect;
+      if (redirect && redirect !== location.href) history.replaceState(null, null, redirect);
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
