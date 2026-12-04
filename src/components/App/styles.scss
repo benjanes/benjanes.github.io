@@ -78,6 +78,8 @@ h1, h2, h3, h4, h5 {
   }
 }
 
+$grain-scale: 1.4;
+
 .app-bg {
   position: fixed;
   left: 24px;
@@ -100,6 +102,32 @@ h1, h2, h3, h4, h5 {
     z-index: -3;
     opacity: 0.4;
     transition: background-color 1s;
+  }
+
+  // Grain: a grey noise tile (scripts/make-grain.js) blended over the
+  // background. Under overlay, mid grey changes nothing, so the noise only
+  // lightens and darkens what's there. --grain-blend and --grain-opacity
+  // tune it. The tile is drawn a little over a screen pixel to a noise
+  // pixel, by $grain-scale: at 1 it's as fine as grain gets, and any smaller
+  // the noise averages away.
+  &:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/img/grain.png');
+    background-repeat: repeat;
+    background-size: calc(256px * #{$grain-scale});
+    mix-blend-mode: var(--grain-blend, overlay);
+    opacity: var(--grain-opacity, 0.25);
+    pointer-events: none;
+
+    @media (min-resolution: 2dppx) {
+      background-size: calc(128px * #{$grain-scale});
+    }
+
+    @media (min-resolution: 3dppx) {
+      background-size: calc(256px / 3 * #{$grain-scale});
+    }
   }
 
   &.work {

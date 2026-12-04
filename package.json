@@ -9,6 +9,7 @@
     "strava:auth": "node scripts/strava-auth.js",
     "strava": "node scripts/sync-strava.js",
     "instagram": "node scripts/import-instagram.js",
+    "grain": "node scripts/make-grain.js",
     "predev": "npm run content",
     "dev": "vite",
     "prebuild": "npm run content",
