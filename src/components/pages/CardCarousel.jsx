@@ -221,7 +221,8 @@ export default class CardCarousel extends Component {
           homeIcon={ homeIcon }
           // The title sits on the grid's outer edge.
           homeAtTop={ slot[0] === 't' }
-          includeDirBtns={ true }
+          // A carousel whose items all fit its three cards has nowhere to step.
+          includeDirBtns={ this.constructor.items.length > 3 }
           isAnimating={ this.state.isAnimating }
           onDeck={ this.state.onDeck }
           offScreen={ this.state.offScreen }

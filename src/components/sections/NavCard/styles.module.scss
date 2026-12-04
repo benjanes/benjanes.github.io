@@ -90,5 +90,12 @@
       width: 50%;
       height: 50%;
     }
+
+    // With no arrows, the title and home button stack, half the card each.
+    &.no-dir-btns {
+      .title, .home-btn {
+        width: 100%;
+      }
+    }
   }
 }

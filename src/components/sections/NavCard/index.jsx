@@ -29,7 +29,7 @@ export default function NavCard({ parent, title: titleText = parent, homeTo = '/
   const titleFirst = homeAtTop || !isMediumSize;
 
   return (
-    <div className={ `${styles} nav-card` }>
+    <div className={ `${styles} nav-card ${ includeDirBtns ? '' : 'no-dir-btns' }` }>
       { titleFirst && title }
       { titleFirst && homeBtn }
       { includeDirBtns && (

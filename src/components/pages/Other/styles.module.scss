@@ -10,16 +10,14 @@
     transform: perspective(500px);
   }
 
-  .nav-btn {
-    height: calc(30% + 1px);
-  }
-
+  // Other's three entries fit its cards, so its nav card has no arrows: the
+  // title and home button take half the card each.
   .home-btn {
-    height: 35%;
+    height: 50%;
   }
 
   .title {
-    height: 35%;
+    height: 50%;
     background-image: $otherGradient;
   }
 
@@ -39,7 +37,7 @@
       order: var(--stack-order); // nav card first, then newest (see CardCarousel)
     }
 
-    .nav-btn, .home-btn, .title {
+    .home-btn, .title {
       height: 50%;
     }
   }
