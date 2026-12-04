@@ -29,7 +29,7 @@ export function PhotoInfo({ photo }) {
 export default function PhotoCard({ photo, isMediumSize }) {
   return (
     <div className={ `${styles} photo-card` }>
-      <img src={ photo.img } alt={ photo.caption || photo.activity } loading='lazy' />
+      <img src={ photo.img } alt={ photo.caption || photo.activity } />
       { isMediumSize && <PhotoInfo photo={ photo } /> }
     </div>
   );

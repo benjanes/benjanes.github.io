@@ -42,7 +42,13 @@ class CardSlot extends Component {
     }
   }
 
+  // StrictMode unmounts and remounts the same instance in development.
+  componentDidMount() {
+    this.unmounted = false;
+  }
+
   componentWillUnmount() {
+    this.unmounted = true;
     if (this.delayedCall) this.delayedCall.kill();
     this.props.setShowOverlay(false);
   }
@@ -69,11 +75,24 @@ class CardSlot extends Component {
     this.delayedCall = gsap.delayedCall(1, () => this.endTransition());
   }
 
+  // The next card has slid in where the current one was, and the current one
+  // has slid out, onto the neighbouring slot (where, showing the card that
+  // moves there, it can't be told apart). Hide the current holder, give it the
+  // next card's content, then, once any photo in it can be drawn, bring it
+  // back and send the next holder away in the same frame. Moving it back
+  // first would show the old card for a frame.
   endTransition() {
-    gsap.set(this.$current, { x: '0%', y: '0%' });
+    gsap.set(this.$current, { autoAlpha: 0 });
     this.setState({ post: this.state.next }, () => {
-      gsap.set(this.$next, { x: '-1000%' });
-      this.setState({ next: null });
+      const swap = () => {
+        if (this.unmounted) return;
+        gsap.set(this.$current, { x: '0%', y: '0%', autoAlpha: 1 });
+        gsap.set(this.$next, { x: '-1000%' });
+        this.setState({ next: null });
+      };
+      const img = this.$current.querySelector('img');
+      if (img) img.decode().then(swap, swap);
+      else swap();
     });
   }
 
